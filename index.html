@@ -1,120 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07130f">
-<title>NovaNest Signals</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07130f"><title>NovaNest Signals V2</title>
 <style>
-:root{--bg:#07130f;--panel:#10231b;--panel2:#142b21;--line:#244535;--green:#20c878;--mint:#9af0c2;--red:#ff666d;--muted:#91a99b;--gold:#e6c56c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#153526 0,#07130f 42%);color:#effaf3;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:980px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 20px}.brand{font-size:21px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--green)}.tag{border:1px solid #356449;color:var(--mint);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:700}
-.hero{background:linear-gradient(135deg,#123c29,#10231b 70%);border:1px solid #2a6043;border-radius:20px;padding:20px;margin-bottom:16px}.eyebrow{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:27px;margin:8px 0}.sub{color:#b1c9bb;line-height:1.5;margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:rgba(16,35,27,.96);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}.label{color:var(--muted);font-size:12px}.value{font-size:23px;font-weight:800;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
-select,input{width:100%;background:#091811;color:#f0fff5;border:1px solid #315642;border-radius:10px;padding:12px;font:inherit;outline:none}label{display:block;color:var(--muted);font-size:12px;margin:0 0 7px}.field{margin:12px 0}
-.btn{border:0;border-radius:11px;padding:13px 16px;font-weight:800;font-size:14px;cursor:pointer}.primary{background:var(--green);color:#062014}.secondary{background:#203d2e;color:#eafff1;border:1px solid #3b624c}.wide{width:100%}
-.signal{display:flex;align-items:center;justify-content:space-between;gap:12px}.signalword{font-size:27px;font-weight:900;letter-spacing:1px}.pill{padding:6px 10px;border-radius:99px;font-size:11px;font-weight:800;background:#203d2e;color:var(--mint)}
-.notice{font-size:12px;line-height:1.5;color:#b6c9bd;background:#0b1b13;border:1px solid #294a36;padding:12px;border-radius:12px}
-.history{width:100%;border-collapse:collapse;font-size:13px}.history th,.history td{text-align:left;padding:10px 6px;border-bottom:1px solid #244535}.history th{color:var(--muted);font-weight:600}
-.hidden{display:none!important}.footer{text-align:center;color:#789284;font-size:11px;padding:16px}
-@media(max-width:560px){.wrap{padding:13px}.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:23px}.card{padding:13px}.value{font-size:20px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div class="brand">NOVA<span>NEST</span> SIGNALS</div>
-    <div class="tag">VIP • DEMO</div>
-  </header>
-
-  <section class="hero">
-    <div class="eyebrow">TRADING ANALYSIS DASHBOARD</div>
-    <h1>Trade with a plan, not a promise.</h1>
-    <p class="sub">Technical-indicator demo for learning and paper testing. No guaranteed wins and no automatic Quotex trades.</p>
-  </section>
-
-  <section class="grid">
-    <div class="card"><div class="label">Market</div><div class="value" id="marketName">USD/PKR (OTC)</div></div>
-    <div class="card"><div class="label">Signal status</div><div class="value gold" id="status">WAIT</div></div>
-    <div class="card"><div class="label">RSI (demo input)</div><div class="value" id="rsiShow">50</div></div>
-    <div class="card"><div class="label">EMA trend (demo input)</div><div class="value" id="trendShow">Neutral</div></div>
-  </section>
-
-  <section class="card">
-    <div class="signal">
-      <div><div class="label">LATEST INDICATOR RESULT</div><div class="signalword gold" id="signal">WAIT</div></div>
-      <div class="pill" id="confidence">NOT ENOUGH DATA</div>
-    </div>
-    <p class="sub" id="reason" style="margin-top:10px">Enter indicator values below to test the demo logic.</p>
-  </section>
-
-  <section class="card">
-    <h3 style="margin:0 0 12px">Signal calculator</h3>
-    <div class="field"><label for="asset">Select asset</label>
-      <select id="asset"><option>USD/PKR (OTC)</option><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>BTC/USD</option></select>
-    </div>
-    <div class="grid">
-      <div class="field"><label for="rsi">RSI value (0–100)</label><input id="rsi" type="number" min="0" max="100" value="50"></div>
-      <div class="field"><label for="trend">EMA trend</label><select id="trend"><option value="neutral">Neutral</option><option value="up">Uptrend (fast EMA above slow)</option><option value="down">Downtrend (fast EMA below slow)</option></select></div>
-    </div>
-    <button class="btn primary wide" id="analyze">Analyze demo inputs</button>
-    <p class="notice" style="margin-top:12px">This calculator does not receive Quotex prices. It only evaluates values you enter. RSI/EMA alone are not a reliable trading strategy.</p>
-  </section>
-
-  <section class="card">
-    <h3 style="margin:0 0 12px">VIP access</h3>
-    <div id="locked">
-      <p class="sub" style="margin-bottom:12px">Enter the demo access code to view the sample signal history.</p>
-      <div class="field"><label for="vipCode">Demo access code</label><input id="vipCode" placeholder="Enter demo code"></div>
-      <button class="btn secondary wide" id="unlock">Unlock demo</button>
-      <p class="label" id="loginMsg" style="margin-top:9px">Demo code: NOVANEST-FREE</p>
-    </div>
-    <div id="vipArea" class="hidden">
-      <div class="pill" style="display:inline-block;margin-bottom:10px">DEMO ACCESS UNLOCKED</div>
-      <table class="history"><thead><tr><th>Time</th><th>Asset</th><th>Signal</th><th>Mode</th></tr></thead>
-      <tbody id="historyRows"><tr><td>Sample</td><td>USD/PKR</td><td class="gold">WAIT</td><td>Demo</td></tr></tbody></table>
-      <p class="label" style="margin-top:10px">History is sample-only; no real trades or verified results are recorded.</p>
-    </div>
-  </section>
-
-  <section class="notice">
-    <strong>Risk warning:</strong> Binary-options/OTC trading is high risk and can result in losing the full amount invested. This website is an educational prototype, not financial advice or a live signal service. Never enter account passwords, API keys, or payment details here.
-  </section>
-  <div class="footer">NovaNest Signals • Educational demo • Not affiliated with Quotex</div>
-</div>
+:root{--bg:#07130f;--p:#10231b;--l:#244535;--g:#20c878;--m:#9af0c2;--r:#ff777d;--y:#e6c56c;--mut:#9bb2a4}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#153526,#07130f 48%);color:#effaf3;font:15px system-ui,sans-serif}.wrap{max-width:900px;margin:auto;padding:15px}.top,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.top{margin:8px 0 18px}.brand{font-size:21px;font-weight:900}.brand span{color:var(--g)}.tag,.pill{border:1px solid #356449;color:var(--m);border-radius:99px;padding:6px 10px;font-size:11px;font-weight:800}.hero,.card{background:var(--p);border:1px solid var(--l);border-radius:17px;padding:16px;margin-bottom:12px}.hero{background:linear-gradient(135deg,#123c29,#10231b)}h1{font-size:24px;margin:8px 0}.small,.label{color:var(--mut)}.small{font-size:12px;line-height:1.5}.label{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{margin:10px 0}label{display:block;color:var(--mut);font-size:12px;margin-bottom:6px}select{width:100%;padding:12px;border-radius:10px;border:1px solid #315642;background:#091811;color:white;font:inherit}.btn{width:100%;padding:13px;border:0;border-radius:11px;background:var(--g);color:#062014;font-weight:900;margin-top:8px}.signal{font-size:27px;font-weight:900}.BUY{color:var(--g)}.SELL{color:var(--r)}.WAIT{color:var(--y)}.notice{background:#0b1b13;border:1px solid #31513d;border-radius:12px;padding:12px;color:#bfd0c5;font-size:12px;line-height:1.5}@media(max-width:540px){.wrap{padding:12px}.grid{grid-template-columns:1fr 1fr}h1{font-size:22px}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand">NOVA<span>NEST</span> SIGNALS</div><span class="tag">ENGINE V2</span></header>
+<section class="hero"><div class="label">AUTOMATIC TECHNICAL ANALYSIS</div><h1>1-minute + 5-minute signals</h1><p class="small">Completed market candles • RSI 14 • EMA 9 / EMA 21 • No automatic trades.</p></section>
+<section class="card"><div class="grid"><div class="field"><label>Market type</label><select id="market"><option value="forex">Normal Forex</option><option value="otc">Quotex OTC (independent data provider)</option></select></div><div class="field"><label>Asset</label><select id="symbol"></select></div></div><button class="btn" id="refresh">Get automatic signals</button><p class="small" id="connection">Checking backend…</p></section>
+<section class="grid"><article class="card"><div class="row"><h3>1 MINUTE</h3><span class="pill">RSI 14 / EMA 9,21</span></div><div class="label">SIGNAL</div><div id="s1" class="signal WAIT">WAIT</div><p id="d1" class="small">Waiting for data.</p><div class="label">RSI</div><strong id="r1">—</strong><div class="label">EMA trend</div><strong id="t1">—</strong></article><article class="card"><div class="row"><h3>5 MINUTES</h3><span class="pill">RSI 14 / EMA 9,21</span></div><div class="label">SIGNAL</div><div id="s5" class="signal WAIT">WAIT</div><p id="d5" class="small">Waiting for data.</p><div class="label">RSI</div><strong id="r5">—</strong><div class="label">EMA trend</div><strong id="t5">—</strong></article></section>
+<section class="card"><h3>Signal details</h3><div id="details" class="small">No analysis loaded.</div></section>
+<section class="notice"><b>Important:</b> API keys must be stored privately on the backend, never in GitHub/frontend. OTCFeed is independent and not Quotex; its free key is delayed 15 minutes and live data requires a paid plan. Twelve Data free Basic is for internal testing, not public display. Confirm provider licensing before public use. Signals are not guaranteed profitable.</section><footer class="small" style="text-align:center;padding:16px">NovaNest Signals • Educational analysis • Not affiliated with Quotex</footer></main>
 <script>
-const $ = id => document.getElementById(id);
-function analyze(){
-  const rsi = Number($('rsi').value);
-  const trend = $('trend').value;
-  $('marketName').textContent = $('asset').value;
-  $('rsiShow').textContent = Number.isFinite(rsi) ? rsi : '—';
-  $('trendShow').textContent = trend === 'up' ? 'Uptrend' : trend === 'down' ? 'Downtrend' : 'Neutral';
-  let signal = 'WAIT', reason = 'Conditions do not align. Avoid forcing a trade.', confidence = 'NO SETUP', cls = 'gold';
-  if (rsi < 0 || rsi > 100 || !Number.isFinite(rsi)) {
-    reason = 'Enter a valid RSI between 0 and 100.';
-  } else if (trend === 'up' && rsi >= 50 && rsi <= 65) {
-    signal = 'BUY'; reason = 'Demo rule matched: uptrend with RSI between 50 and 65.'; confidence = 'RULE MATCH'; cls = 'green';
-  } else if (trend === 'down' && rsi >= 35 && rsi <= 50) {
-    signal = 'SELL'; reason = 'Demo rule matched: downtrend with RSI between 35 and 50.'; confidence = 'RULE MATCH'; cls = 'red';
-  } else {
-    reason = 'No demo setup: trend and RSI conditions did not match.';
-  }
-  $('status').textContent = signal;
-  $('status').className = 'value ' + cls;
-  $('signal').textContent = signal;
-  $('signal').className = 'signalword ' + cls;
-  $('confidence').textContent = confidence;
-  $('reason').textContent = reason;
-}
-$('analyze').addEventListener('click', analyze);
-$('asset').addEventListener('change', () => $('marketName').textContent = $('asset').value);
-$('unlock').addEventListener('click', () => {
-  if ($('vipCode').value.trim().toUpperCase() === 'NOVANEST-FREE') {
-    $('locked').classList.add('hidden'); $('vipArea').classList.remove('hidden');
-  } else $('loginMsg').textContent = 'Code incorrect. Try the demo code shown above.';
-});
-analyze();
-</script>
-</body>
-</html>
+const fx=[["EUR/USD","EUR/USD"],["GBP/USD","GBP/USD"],["USD/JPY","USD/JPY"],["AUD/USD","AUD/USD"],["USD/CHF","USD/CHF"],["USD/CAD","USD/CAD"],["NZD/USD","NZD/USD"]],ot=[["EUR/USD OTC","EURUSD_otc"],["GBP/USD OTC","GBPUSD_otc"],["USD/JPY OTC","USDJPY_otc"],["AUD/USD OTC","AUDUSD_otc"],["BTC/USD OTC","BTCUSD_otc"],["XAU/USD OTC","XAUUSD_otc"]],$=x=>document.getElementById(x);
+function fill(){let a=$("market").value==="otc"?ot:fx;$("symbol").innerHTML=a.map(x=>`<option value="${x[1]}">${x[0]}</option>`).join("")}$("market").addEventListener("change",fill);fill();
+async function health(){try{let d=await(await fetch("/api/health")).json();$("connection").textContent=`Backend connected • Forex key ${d.forexConfigured?"ready":"missing"} • OTC key ${d.otcConfigured?"ready":"missing"}`}catch(e){$("connection").textContent="Backend not connected yet. Deploy server and set API keys."}}
+function show(n,d){$("s"+n).textContent=d.signal;$("s"+n).className="signal "+d.signal;$("d"+n).textContent=d.reason;$("r"+n).textContent=d.rsi;$("t"+n).textContent=`${d.trend} (EMA9 ${d.ema9} / EMA21 ${d.ema21})`;return `${d.timeframe}: ${d.signal}, RSI ${d.rsi}, ${d.trend}, last candle ${d.candleTime}`}
+async function load(){let market=$("market").value,symbol=$("symbol").value;$("refresh").disabled=true;$("refresh").textContent="Loading…";$("details").textContent="Fetching market candles…";try{let out=await Promise.all(["1min","5min"].map(async tf=>{let p=new URLSearchParams({market,symbol,tf}),r=await fetch("/api/signal?"+p),d=await r.json();if(!r.ok||!d.ok)throw Error(d.error||"Data request failed");return d}));$("details").textContent=show("1",out[0])+"\n"+show("5",out[1])+`\nProvider: ${out[0].provider}\nUpdated: ${new Date(out[0].fetchedAt).toLocaleString()}`}catch(e){$("details").textContent=e.message;$("d1").textContent=e.message;$("d5").textContent=e.message}finally{$("refresh").disabled=false;$("refresh").textContent="Get automatic signals"}}
+$("refresh").addEventListener("click",load);health();
+</script></body></html>
